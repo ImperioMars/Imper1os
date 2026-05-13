@@ -30,6 +30,10 @@
    ```
    API құжаттамасын мына жерден көруге болады: `http://localhost:8000/docs`
 
+   **Әдепкі админ деректері:**
+   - Email: `admin@greenhouse.kz`
+   - Password: `adminpassword`
+
 ### Frontend
 1. Node.js орнатылғанына көз жеткізіңіз.
 2. Тәуелділіктерді орнатыңыз:

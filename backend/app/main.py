@@ -7,6 +7,17 @@ from .database import engine
 
 models.Base.metadata.create_all(bind=engine)
 
+# Seed default admin
+db = database.SessionLocal()
+if not db.query(models.User).filter(models.User.email == "admin@greenhouse.kz").first():
+    crud.create_user(db, {
+        "email": "admin@greenhouse.kz",
+        "password": "adminpassword",
+        "full_name": "Бас Әкімші",
+        "role": "admin"
+    })
+db.close()
+
 app = FastAPI(title="Greenhouse Automation System")
 
 @app.post("/token")
